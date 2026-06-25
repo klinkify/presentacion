@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fly Growth · Currículum 2026 — Preparado para RECOPE</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   FLY GROWTH · Currículum 2026 — Preparado para RECOPE
+   Sistema de diseño: marca Fly (#E94073) + estructura plantilla 16:9
+   ============================================================ */
+:root{
+  --bg:#FFFFFF;
+  --paper:#FBFAFA;
+  --ink:#141414;
+  --ink-2:#2B2B2B;
+  --muted:#6E6E72;
+  --muted-2:#9A9AA0;
+  --line:#E9E8E8;
+  --line-2:#EFEFEF;
+  --accent:#E94073;        /* Fucsia Fly */
+  --accent-deep:#C8285A;
+  --accent-soft:#FCE7EE;   /* Tinte claro para badges */
+  --dark:#0E0B0C;          /* Negro de marca */
+  --dark-2:#1A1518;
+  --on-dark:#F4F1F2;
+  --on-dark-muted:#A7A1A4;
+  /* RECOPE (cliente) — solo para portada/contexto */
+  --recope-navy:#0E1F66;
+  --recope-gold:#C79A3B;
+
+  --slide-w:1280px;
+  --slide-h:720px;
+  --pad-x:76px;
+  --pad-y:54px;
+
+  --ff-title:'Satoshi', system-ui, sans-serif;
+  --ff-body:'Satoshi', system-ui, sans-serif;
+  --ff-mono:'Satoshi', ui-monospace, monospace;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{background:#54545b;}
+body{
+  font-family:var(--ff-body);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  display:flex; flex-direction:column; align-items:center;
+  gap:28px; padding:40px 0;
+}
+
+/* ---------- Lienzo de slide ---------- */
+.slide{
+  position:relative;
+  width:var(--slide-w);
+  height:var(--slide-h);
+  background:var(--bg);
+  overflow:hidden;
+  box-shadow:0 18px 60px rgba(0,0,0,.28);
+}
+/* Trama de puntos sutil — mitad inferior, degradada de abajo (visible) al centro (se desvanece) */
+.slide::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:50%;
+  z-index:0; pointer-events:none;
+  background-image:radial-gradient(rgba(20,20,20,.16) 1.1px, transparent 1.4px);
+  background-size:18px 18px; background-position:left bottom;
+  -webkit-mask-image:linear-gradient(to top, #000 0%, transparent 100%);
+          mask-image:linear-gradient(to top, #000 0%, transparent 100%);
+}
+.slide--dark::after{ background-image:radial-gradient(rgba(255,255,255,.20) 1.1px, transparent 1.4px); }
+.slide--accent::after{ background-image:radial-gradient(rgba(255,255,255,.26) 1.1px, transparent 1.4px); }
+.slide__body{
+  position:absolute; inset:0; z-index:1;
+  padding:var(--pad-y) var(--pad-x);
+  display:flex; flex-direction:column;
+}
+/* el contenido siempre por encima de la trama */
+.cover{position:relative; z-index:1;}
+.page,.foot-note{z-index:2;}
+/* Región de contenido: centra verticalmente entre header y pie + ritmo consistente.
+   gap = espaciado base título → contenido (jerarquía estable en todas las slides) */
+.main{
+  flex:1 1 auto; min-height:0;
+  display:flex; flex-direction:column; justify-content:center;
+  gap:30px;
+}
+
+/* ---------- Header común ---------- */
+.head{
+  display:flex; align-items:center; justify-content:space-between;
+  height:34px; flex:0 0 auto;
+}
+.brand{display:flex; align-items:center; gap:10px;}
+.brand img{height:28px; width:auto; display:block;}
+.brand--light img{filter:brightness(0) invert(1);}
+.brand__by{font-family:var(--ff-mono); font-size:10.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted-2);}
+.brand--light .brand__by{color:var(--on-dark-muted);}
+.meta{font-family:var(--ff-mono); font-size:11px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--muted);}
+.meta b{color:var(--ink); font-weight:500;}
+.brand--light ~ .meta, .head--light .meta{color:var(--on-dark-muted);}
+.head--light .meta b{color:var(--on-dark);}
+
+/* ---------- Tipografía de contenido ---------- */
+.kicker{
+  font-family:var(--ff-mono); font-size:12.5px; font-weight:500;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--accent);
+  display:flex; align-items:center; gap:10px;
+}
+.kicker::before{content:""; width:22px; height:1.5px; background:var(--accent); display:inline-block;}
+.title{
+  font-family:var(--ff-title); font-weight:700; color:var(--ink);
+  line-height:1.04; letter-spacing:-.02em;
+}
+.t-xl{font-size:62px;}
+.t-lg{font-size:46px;}
+.t-md{font-size:34px;}
+.accent{color:var(--accent);}
+.lead{font-size:17px; line-height:1.55; color:var(--muted); max-width:62ch;}
+.lead--lg{font-size:19px;}
+
+/* ---------- Paginación / footer ---------- */
+.page{
+  position:absolute; right:var(--pad-x); bottom:30px;
+  font-family:var(--ff-mono); font-size:11px; letter-spacing:.16em; color:var(--muted-2);
+}
+.foot-note{
+  position:absolute; left:var(--pad-x); bottom:30px;
+  font-family:var(--ff-mono); font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--muted-2);
+}
+.slide--dark .page,.slide--dark .foot-note{color:var(--on-dark-muted);}
+.slide--accent .page,.slide--accent .foot-note{color:rgba(255,255,255,.7);}
+
+/* ---------- Variantes de fondo ---------- */
+.slide--dark{background:var(--dark); color:var(--on-dark);}
+.slide--dark .title{color:var(--on-dark);}
+.slide--dark .lead{color:var(--on-dark-muted);}
+.slide--accent{background:var(--accent); color:#fff;}
+.slide--accent .title{color:#fff;}
+.slide--accent .lead{color:rgba(255,255,255,.88);}
+
+/* ---------- Tarjetas / bloques ---------- */
+.card{
+  position:relative;
+  border:1px solid var(--line); background:var(--bg);
+  padding:22px 22px; display:flex; flex-direction:column; gap:8px;
+}
+/* Logo de cliente: chico, arriba-derecha, gris atenuado (destaca el contenido) */
+.case__logo{
+  position:absolute; top:20px; right:20px; height:22px; max-width:86px; width:auto;
+  object-fit:contain; opacity:.42; filter:brightness(0); /* logo blanco → silueta gris en card clara */
+}
+.card--ink .case__logo,.card--accent .case__logo{filter:brightness(0) invert(1); opacity:.6;}
+.card--top{border-top:2.5px solid var(--accent);}
+.card--ink{background:var(--dark); border-color:var(--dark); color:var(--on-dark);}
+.card--ink .card__t{color:var(--on-dark);} .card--ink .card__d{color:var(--on-dark-muted);}
+.card--accent{background:var(--accent); border-color:var(--accent); color:#fff;}
+.card--accent .card__t{color:#fff;} .card--accent .card__d{color:rgba(255,255,255,.9);}
+.card__slug{font-family:var(--ff-mono); font-size:11px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--accent);}
+.card--ink .card__slug,.card--accent .card__slug{color:#fff; opacity:.85;}
+.card__t{font-family:var(--ff-title); font-weight:500; font-size:18px; color:var(--ink); letter-spacing:-.01em;}
+.card__d{font-size:13.5px; line-height:1.5; color:var(--muted);}
+
+/* número grande de ítem */
+.num{font-family:var(--ff-title); font-weight:700; font-size:30px; color:var(--accent); line-height:1;}
+
+/* KPI */
+.kpi__n{font-family:var(--ff-title); font-weight:700; font-size:54px; line-height:.9;
+  letter-spacing:-.03em; color:var(--ink);}
+.kpi__l{font-family:var(--ff-mono); font-size:11px; letter-spacing:.13em;
+  text-transform:uppercase; color:var(--muted); margin-top:10px;}
+.slide--dark .kpi__n{color:#fff;} .slide--dark .kpi__l{color:var(--on-dark-muted);}
+.stars{color:var(--accent); font-size:14px; letter-spacing:2px;}
+
+/* tags / pills */
+.tags{display:flex; flex-wrap:wrap; gap:8px;}
+.tag{font-family:var(--ff-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--ink-2); border:1px solid var(--line); border-radius:999px; padding:6px 13px;}
+.tag--solid{background:var(--accent-soft); border-color:var(--accent-soft); color:var(--accent-deep);}
+.slide--dark .tag{color:var(--on-dark); border-color:rgba(255,255,255,.22);}
+
+/* divisor */
+.rule{height:1px; background:var(--line); width:100%;}
+
+/* utilidades grid/flex */
+.grow{flex:1 1 auto;}
+.row{display:flex;}
+.col{display:flex; flex-direction:column;}
+.between{justify-content:space-between;}
+.center{align-items:center;}
+
+/* ============================================================
+   SLIDE 1 — PORTADA
+   ============================================================ */
+.cover{display:grid; grid-template-columns:1fr 440px; height:100%;}
+.cover__left{padding:var(--pad-y) 60px var(--pad-y) var(--pad-x); display:flex; flex-direction:column;}
+.cover__right{
+  position:relative; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:46px 40px; color:#fff;
+  background:
+    linear-gradient(160deg, rgba(233,64,115,.30) 0%, rgba(200,40,90,.52) 100%),
+    url("assets/graficos/marmol-rosa.webp") center/cover no-repeat,
+    linear-gradient(160deg,var(--accent) 0%,var(--accent-deep) 100%);
+}
+.cover__mark{position:relative; align-self:center; margin:auto 0;}
+.cover__mark svg{width:150px; height:auto; display:block; filter:drop-shadow(0 8px 24px rgba(0,0,0,.18));}
+.cover__rtop{position:relative; font-family:var(--ff-mono); font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; color:#fff; text-align:right; text-shadow:0 1px 6px rgba(120,10,50,.45);}
+.cover__rbot{position:relative; font-family:var(--ff-mono); font-size:11px; letter-spacing:.2em;
+  text-transform:uppercase; color:#fff; text-shadow:0 1px 6px rgba(120,10,50,.45);}
+.prepared{
+  margin-top:auto; border-top:1px solid var(--line); padding-top:20px;
+  display:flex; align-items:center; gap:20px;
+}
+.prepared__lbl{font-family:var(--ff-mono); font-size:10.5px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--muted); line-height:1.7;}
+.prepared__lbl b{color:var(--accent); display:inline; font-weight:500;}
+.prepared img{height:54px; width:auto; display:block;}
+.prepared__div{width:1px; height:52px; background:var(--line);}
+.prepared__cap{font-size:12.5px; color:var(--muted); max-width:24ch; line-height:1.4;}
+.index-strip{display:flex; gap:26px; margin-top:24px;}
+.index-strip span{font-family:var(--ff-mono); font-size:11px; letter-spacing:.06em; color:var(--muted-2);}
+.index-strip b{color:var(--ink); font-weight:500;}
+
+/* ============================================================
+   GRIDS por slide
+   ============================================================ */
+/* Slide 2 — agencia */
+.s2-kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--line);}
+.s2-kpis>div{padding:24px 26px; border-right:1px solid var(--line);}
+.s2-kpis>div:last-child{border-right:0;}
+
+/* Slide 3 — servicios */
+.s3-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:14px;}
+
+/* Slide 4 — resultados */
+.s4-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+.case__metric{font-family:var(--ff-title); font-weight:700; font-size:40px; line-height:.95;
+  letter-spacing:-.02em; color:var(--accent);}
+.card--ink .case__metric,.card--accent .case__metric{color:#fff;}
+.case__cat{font-family:var(--ff-mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted-2);}
+.card--ink .case__cat,.card--accent .case__cat{color:rgba(255,255,255,.7);}
+
+/* Slide 4 — casos con foto (rediseño tipo ficha) */
+.cases{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; align-items:start;}
+.cs{position:relative; background:var(--bg); border:1px solid var(--line);
+  display:flex; flex-direction:column; box-shadow:0 14px 34px rgba(20,20,20,.06);}
+.cs__media{position:relative; height:178px; overflow:hidden;
+  background:#1a1518 url("assets/graficos/marmol-rosa.webp") center/cover no-repeat;}
+.cs__photo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;}
+.cs__badge{position:absolute; left:22px; top:136px; z-index:3;
+  width:84px; height:84px; border-radius:50%; background:var(--dark);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 10px 24px rgba(0,0,0,.28);}
+.cs__badge img{max-width:54px; max-height:32px; width:auto; height:auto; object-fit:contain; display:block;}
+.cs__body{padding:56px 24px 26px;}
+.cs__metric{font-family:var(--ff-title); font-weight:700; font-size:48px; line-height:1;
+  letter-spacing:-.025em; color:var(--accent);}
+.cs__name{font-family:var(--ff-title); font-weight:700; font-size:22px; letter-spacing:-.01em;
+  color:var(--ink); margin-top:10px; line-height:1.05;}
+.cs__cat{font-family:var(--ff-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted-2); margin-top:8px;}
+.cs__desc{font-size:13.5px; line-height:1.55; color:var(--muted); margin-top:14px;}
+
+/* Slide clientes — muro de logos (dark) */
+.logowall{display:grid; grid-template-columns:repeat(5,1fr);
+  border:1px solid rgba(255,255,255,.12); border-radius:6px; overflow:hidden;}
+.logowall>div{display:flex; align-items:center; justify-content:center; min-height:84px; padding:22px 20px;
+  border-right:1px solid rgba(255,255,255,.10); border-bottom:1px solid rgba(255,255,255,.10);}
+.logowall>div:nth-child(5n){border-right:0;}
+.logowall>div:nth-child(n+16){border-bottom:0;}
+.logowall img{max-height:34px; max-width:120px; width:auto; height:auto; object-fit:contain; opacity:.85;}
+
+/* Slide 5 — líderes (cards compactas, con color) */
+.leaders{display:grid; grid-template-columns:1fr 1fr; gap:22px; flex:0 0 auto;}
+.leader{
+  position:relative; display:grid; grid-template-columns:138px 1fr; gap:22px; align-items:center;
+  background:var(--bg); border:1px solid var(--line); border-top:3px solid var(--accent);
+  border-radius:14px; padding:24px; box-shadow:0 10px 30px rgba(233,64,115,.09);
+}
+.leader__media{
+  width:138px; height:172px; border-radius:10px; overflow:hidden;
+  background:linear-gradient(155deg, var(--accent-soft) 0%, #fff 70%);
+}
+.leader__ph{width:100%; height:100%; object-fit:cover; object-position:center top; display:block;}
+.leader__badge{
+  display:inline-flex; align-self:flex-start; background:var(--accent); color:#fff;
+  font-family:var(--ff-mono); font-size:10px; font-weight:500; letter-spacing:.14em;
+  text-transform:uppercase; padding:5px 12px; border-radius:999px;
+}
+.leader__name{font-family:var(--ff-title); font-weight:700; font-size:25px; letter-spacing:-.015em;
+  color:var(--ink); margin:11px 0 4px; line-height:1.05;}
+.leader__role{font-family:var(--ff-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent);}
+.leader__bio{font-size:13px; line-height:1.5; color:var(--muted); margin-top:11px;}
+
+/* Slide 6 — por qué + equipo */
+.why{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+
+/* Slide 7 — desafío (dark) */
+.challenge{display:grid; grid-template-columns:1.05fr 1fr; gap:40px; align-items:center;}
+.fund{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:10px;}
+.fund__card{
+  position:relative; overflow:hidden;
+  background:linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.14); border-top:3px solid var(--accent);
+  border-radius:13px; padding:18px 18px 16px;
+}
+.fund__card::before{
+  content:""; position:absolute; top:-38px; right:-38px; width:110px; height:110px;
+  background:radial-gradient(circle, rgba(233,64,115,.38), transparent 70%); pointer-events:none;
+}
+.fund__tag{position:relative; font-family:var(--ff-mono); font-size:9.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--on-dark-muted);}
+.fund__n{position:relative; font-family:var(--ff-title); font-weight:700; font-size:44px;
+  line-height:1; letter-spacing:-.02em; color:var(--accent); margin-top:10px;}
+.fund__l{position:relative; font-size:11.5px; color:var(--on-dark-muted); margin-top:7px; line-height:1.4;}
+/* La afiliación opcional = el cambio/riesgo → resalta en fucsia sólido */
+.fund__card--key{
+  background:linear-gradient(160deg, var(--accent) 0%, var(--accent-deep) 100%);
+  border-color:var(--accent); border-top-color:#fff;
+}
+.fund__card--key .fund__tag{color:rgba(255,255,255,.85);}
+.fund__card--key .fund__n{color:#fff; font-size:31px; margin-top:12px;}
+.fund__card--key .fund__l{color:rgba(255,255,255,.92);}
+.fund__card--key::before{background:radial-gradient(circle, rgba(255,255,255,.32), transparent 70%);}
+.terrain{display:flex; flex-direction:column; gap:14px;}
+.terrain__item{display:grid; grid-template-columns:34px 1fr; gap:14px; align-items:start;
+  padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,.12);}
+.terrain__item:last-child{border-bottom:0;}
+.terrain__t{font-family:var(--ff-title); font-weight:500; font-size:16px; color:var(--on-dark);}
+.terrain__d{font-size:13px; color:var(--on-dark-muted); line-height:1.45; margin-top:3px;}
+
+/* Slide 8 — cierre (accent) */
+.close{display:flex; flex-direction:column; height:100%; justify-content:center;
+  align-items:center; text-align:center;}
+.close .kicker{justify-content:center;}
+.contact{display:flex; justify-content:center; flex-wrap:wrap; gap:56px; margin-top:40px; padding-top:28px;
+  border-top:1px solid rgba(255,255,255,.3);}
+.contact>div{padding:0;}
+.contact__l{font-family:var(--ff-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:rgba(255,255,255,.7);}
+.contact__v{font-family:var(--ff-title); font-weight:500; font-size:17px; color:#fff; margin-top:8px;}
+.cta-btn{display:inline-flex; align-items:center; gap:10px; align-self:flex-start; margin-top:30px;
+  background:#fff; color:var(--accent-deep); font-family:var(--ff-title); font-weight:500; font-size:16px;
+  padding:15px 26px; border-radius:999px;}
+.cta-btn span{font-size:18px;}
+
+/* ---------- Print ---------- */
+@page{ size:1280px 720px; margin:0; }
+@media print{
+  body{background:#fff; padding:0; gap:0;}
+  .slide{box-shadow:none; page-break-after:always; break-after:page;}
+  .slide:last-child{page-break-after:auto;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================== SLIDE 1 · PORTADA ============================== -->
+<section class="slide" id="s1">
+  <div class="cover">
+    <div class="cover__left">
+      <div class="head">
+        <div class="brand"><img src="assets/logos/logo-fly.svg" alt="Fly Growth"></div>
+        <div class="meta">CURRÍCULUM · <b>2026</b></div>
+      </div>
+
+      <div style="margin-top:auto;">
+        <div class="kicker">Crecimiento con método</div>
+        <h1 class="title t-xl" style="margin-top:20px;">Conectamos los<br>valores de tu marca<br>con <span class="accent">resultados</span>.</h1>
+        <p class="lead lead--lg" style="margin-top:22px;">Diseñamos sistemas de comunicación y crecimiento que se miden. Estrategia, branding, growth y desarrollo — bajo un solo interlocutor.</p>
+      </div>
+
+      <div class="prepared">
+        <div class="prepared__lbl">Preparado<br>para <b>el cliente</b></div>
+        <div class="prepared__div"></div>
+        <img src="assets/logos/recope.png" alt="Refinadora Costarricense de Petróleo · Fondo de Ahorro">
+      </div>
+    </div>
+
+    <div class="cover__right">
+      <div class="cover__rtop">/ Fondo de Ahorro<br>Costa Rica · 2026</div>
+      <div class="cover__rbot">Posicionamiento · Reputación · Confianza</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SLIDE 2 · LA AGENCIA ============================== -->
+<section class="slide" id="s2">
+  <div class="slide__body">
+    <div class="head">
+      <div class="brand"><img src="assets/logos/logo-fly.svg" alt="Fly Growth"></div>
+      <div class="meta">01 · <b>LA AGENCIA</b></div>
+    </div>
+
+    <div class="main">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;">
+        <div>
+          <div class="kicker">La agencia</div>
+          <h2 class="title t-lg" style="margin-top:18px;">Una agencia de<br>crecimiento. No un<br>estudio creativo.</h2>
+          <p class="lead" style="margin-top:20px;">Lo que nos distingue es la <b style="color:var(--ink)">capacidad de traducir</b>: tomamos temas técnicos y los volvemos comunicación que la gente entiende. Toda la cadena bajo un solo interlocutor, sin tercerizar.</p>
+        </div>
+
+        <div class="col" style="gap:22px;">
+          <div class="s2-kpis">
+            <div><div class="kpi__n">16</div><div class="kpi__l">Personas full-time</div></div>
+            <div><div class="kpi__n">+45</div><div class="stars">★★★★★</div><div class="kpi__l">Reseñas en Google</div></div>
+            <div><div class="kpi__n">3</div><div class="kpi__l">Países · AR · CR · USA</div></div>
+          </div>
+          <div class="card card--top">
+            <div class="card__slug">Presencia</div>
+            <div class="card__d" style="font-size:14px;">Operación distribuida con cuenta publicitaria propia en Costa Rica: pauta y medición con costos y datos reales del mercado.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot-note">Fly Growth · Currículum 2026</div>
+  <div class="page">02 / 09</div>
+</section>
+
+<!-- ============================== SLIDE 3 · QUÉ HACEMOS ============================== -->
+<section class="slide" id="s3">
+  <div class="slide__body">
+    <div class="head">
+      <div class="brand"><img src="assets/logos/logo-fly.svg" alt="Fly Growth"></div>
+      <div class="meta">02 · <b>QUÉ HACEMOS</b></div>
+    </div>
+
+    <div class="main">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between;">
+      <div>
+        <div class="kicker">Qué hacemos</div>
+        <h2 class="title t-lg" style="margin-top:16px;">Cinco frentes,<br>un mismo sistema.</h2>
+      </div>
+      <p class="lead" style="max-width:34ch; margin-bottom:4px;">Capacidad para producir y distribuir a escala, con estrategia y datos atravesando cada disciplina.</p>
+    </div>
+
+    <div class="s3-grid">
+      <div class="card card--top">
+        <div class="num">01</div>
+        <div class="card__t">Estrategia</div>
+        <div class="card__d">Diagnóstico, sistema de mensajes y plan de medición que ordena todo el crecimiento.</div>
+      </div>
+      <div class="card card--top">
+        <div class="num">02</div>
+        <div class="card__t">Branding</div>
+        <div class="card__d">Identidades estratégicas que alinean visión, cultura y datos como base del sistema.</div>
+      </div>
+      <div class="card card--top">
+        <div class="num">03</div>
+        <div class="card__t">Growth marketing</div>
+        <div class="card__d">Decisiones basadas en datos, no en supuestos. Pauta, analítica avanzada e IA medibles.</div>
+      </div>
+      <div class="card card--top">
+        <div class="num">04</div>
+        <div class="card__t">Desarrollo web</div>
+        <div class="card__d">El centro operativo digital: sitios que integran marketing, analítica y automatización.</div>
+      </div>
+      <div class="card card--accent">
+        <div class="num" style="color:#fff;">05</div>
+        <div class="card__t">Contenido y audiovisual</div>
+        <div class="card__d">Producción de contenido que sostiene la narrativa donde está la gente.</div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div class="foot-note">Fly Growth · Currículum 2026</div>
+  <div class="page">03 / 09</div>
+</section>
+
+<!-- ============================== SLIDE 4 · OTRAS EMPRESAS (CLIENTES) ============================== -->
+<section class="slide slide--dark" id="s3b">
+  <div class="slide__body">
+    <div class="head head--light">
+      <div class="brand brand--light"><img src="assets/logos/logo-fly.svg" alt="Fly Growth"></div>
+      <div class="meta">03 · <b>CLIENTES</b></div>
+    </div>
+
+    <div class="main">
+    <div>
+      <div class="kicker">Clientes</div>
+      <h2 class="title t-md" style="margin-top:14px;">Otras empresas con las que <span class="accent">trabajamos</span>.</h2>
+      <p class="lead" style="margin-top:10px;">Marcas de retail, automotriz, gastronomía, indumentaria, fintech y más — dentro y fuera de Costa Rica.</p>
+    </div>
+
+    <div class="logowall">
+      <div><img src="assets/clientes/bac-aircraft.png" alt="BAC Aircraft"></div>
+      <div><img src="assets/clientes/neaparts.png" alt="NeaParts"></div>
+      <div><img src="assets/clientes/soyana.png" alt="Soyana"></div>
+      <div><img src="assets/clientes/tokn1.png" alt="Tokn1"></div>
+      <div><img src="assets/clientes/la-via.png" alt="La Vía"></div>
+      <div><img src="assets/clientes/juana-casa.png" alt="Juana Casa"></div>
+      <div><img src="assets/clientes/entre-nous.png" alt="Entre Nous"></div>
+      <div><img src="assets/clientes/chevrolet.png" alt="Chevrolet"></div>
+      <div><img src="assets/clientes/gafascr.png" alt="Gafas CR"></div>
+      <div><img src="assets/clientes/koliaky.png" alt="Koliaky"></div>
+      <div><img src="assets/clientes/lirica.png" alt="Lírica"></div>
+      <div><img src="assets/clientes/florit.png" alt="Florit"></div>
+      <div><img src="assets/clientes/broot.png" alt="Broot"></div>
+      <div><img src="assets/clientes/botiseller.png" alt="Botiseller"></div>
+      <div><img src="assets/clientes/cleanieup.png" alt="CleanieUp"></div>
+      <div><img src="assets/clientes/riders.png" alt="Riders"></div>
+      <div><img src="assets/clientes/keep.png" alt="Keep"></div>
+      <div><img src="assets/clientes/osaka.png" alt="Osaka"></div>
+      <div><img src="assets/clientes/plumitas.png" alt="Plumitas"></div>
+      <div><img src="assets/clientes/wao.png" alt="Wao"></div>
+    </div>
+    </div>
+  </div>
+  <div class="foot-note">Fly Growth · Currículum 2026</div>
+  <div class="page">04 / 09</div>
+</section>
+
+<!-- ============================== SLIDE 5 · RESULTADOS ============================== -->
+<section class="slide" id="s4">
+  <div class="slide__body">
+    <div class="head">
+      <div class="brand"><img src="assets/logos/logo-fly.svg" alt="Fly Growth"></div>
+      <div class="meta">04 · <b>RESULTADOS</b></div>
+    </div>
+
+    <div class="main">
+    <div>
+      <div class="kicker">Resultados</div>
+      <h2 class="title t-md" style="margin-top:14px;">Marcas que ordenamos e <span class="accent">hicimos crecer</span>.</h2>
+    </div>
+
+    <div class="cases">
+      <div class="cs">
+        <div class="cs__media">
+          <img class="cs__photo" src="assets/casos/zarah.jpg" alt="" onerror="this.remove()">
+        </div>
+        <div class="cs__badge"><img src="assets/clientes/zarah-carter.png" alt="Zarah Carter"></div>
+        <div class="cs__body">
+          <div class="cs__metric">3 &rarr; 7</div>
+          <div class="cs__name">Zarah Carter</div>
+          <div class="cs__cat">Óptica · Costa Rica</div>
+          <div class="cs__desc">Marca, web y captación que llevaron los leads de 30 a 800 por mes y sostuvieron la expansión a 7 locales.</div>
+        </div>
+      </div>
+      <div class="cs">
+        <div class="cs__media">
+          <img class="cs__photo" src="assets/casos/jamachi.jpg" alt="" onerror="this.remove()">
+        </div>
+        <div class="cs__badge"><img src="assets/clientes/jamachi.png" alt="Jamachi"></div>
+        <div class="cs__body">
+          <div class="cs__metric">+70%</div>
+          <div class="cs__name">Jamachi</div>
+          <div class="cs__cat">Indumentaria</div>
+          <div class="cs__desc">Ordenamos su ecommerce y su motor de growth, con capacidad de expansión instalada.</div>
+        </div>
+      </div>
+      <div class="cs">
+        <div class="cs__media">
+          <img class="cs__photo" src="assets/casos/beta.jpg" alt="" onerror="this.remove()">
+        </div>
+        <div class="cs__badge"><img src="assets/clientes/beta.png" alt="Beta Automotores"></div>
+        <div class="cs__body">
+          <div class="cs__metric">+3</div>
+          <div class="cs__name">Beta Automotores</div>
+          <div class="cs__cat">Chevrolet</div>
+          <div class="cs__desc">Profesionalizamos el ecosistema digital de la red: estrategia, pauta y contenido. 3 líneas eléctricas nuevas.</div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div class="foot-note">Fly Growth · Currículum 2026</div>
+  <div class="page">05 / 09</div>
+</section>
+
+<!-- ============================== SLIDE 5 · QUIÉNES LIDERAN ============================== -->
+<section class="slide" id="s5">
+  <div class="slide__body">
+    <div class="head">
+      <div class="brand"><img src="assets/logos/logo-fly.svg" alt="Fly Growth"></div>
+      <div class="meta">05 · <b>EQUIPO</b></div>
+    </div>
+
+    <div class="main">
+    <div>
+      <div class="kicker">Quiénes lideran</div>
+      <h2 class="title t-md" style="margin-top:14px;">La conducción detrás del método.</h2>
+    </div>
+
+    <div class="leaders">
+      <div class="leader">
+        <div class="leader__media">
+          <img class="leader__ph" src="assets/equipo/mateo-2026.webp" alt="Mateo Rendón">
+        </div>
+        <div>
+          <span class="leader__badge">Cofundador</span>
+          <div class="leader__name">Mateo Rendón</div>
+          <div class="leader__role">Dirección comercial</div>
+          <div class="leader__bio">Da charlas y capacitaciones de Marketing e IA en escenarios de hasta 2.500 personas. Coach Ontológico y Ejecutivo. Traduce temas técnicos complejos a un lenguaje simple y memorable.</div>
+        </div>
+      </div>
+      <div class="leader">
+        <div class="leader__media">
+          <img class="leader__ph" src="assets/equipo/lucas-2026.webp" alt="Lucas Viale">
+        </div>
+        <div>
+          <span class="leader__badge">Cofundador</span>
+          <div class="leader__name">Lucas Viale</div>
+          <div class="leader__role">Dirección de operaciones</div>
+          <div class="leader__bio">Lidera la operación y la coordinación del equipo. Asegura que cada proyecto se ejecute de principio a fin, con método, ritmo y foco en el resultado.</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card__slug" style="margin-bottom:12px;">El equipo · capacidades</div>
+      <div class="tags">
+        <span class="tag">Estrategia</span><span class="tag">Diseño</span><span class="tag">Paid Media</span>
+        <span class="tag">Data &amp; Analytics</span><span class="tag">Desarrollo</span><span class="tag">Automatización</span>
+        <span class="tag">IA</span><span class="tag">Audiovisual</span><span class="tag">Customer Success</span>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div class="foot-note">Fly Growth · Currículum 2026</div>
+  <div class="page">06 / 09</div>
+</section>
+
+<!-- ============================== SLIDE 6 · POR QUÉ FLYGROWTH ============================== -->
+<section class="slide" id="s6">
+  <div class="slide__body">
+    <div class="head">
+      <div class="brand"><img src="assets/logos/logo-fly.svg" alt="Fly Growth"></div>
+      <div class="meta">06 · <b>POR QUÉ FLY GROWTH</b></div>
+    </div>
+
+    <div class="main">
+    <div>
+      <div class="kicker">Por qué Fly Growth</div>
+      <h2 class="title t-md" style="margin-top:14px;">Tres razones que <span class="accent">sostienen el resultado</span>.</h2>
+    </div>
+
+    <div class="why">
+      <div class="card card--top">
+        <div class="num">01</div>
+        <div class="card__t">Presencia local en Costa Rica</div>
+        <div class="rule" style="margin:6px 0;"></div>
+        <div class="card__d">Operación y cuenta publicitaria propia. Pauta y medición con costos y datos reales del mercado, no estimaciones.</div>
+      </div>
+      <div class="card card--top">
+        <div class="num">02</div>
+        <div class="card__t">Equipo completo bajo un techo</div>
+        <div class="rule" style="margin:6px 0;"></div>
+        <div class="card__d">Estrategia, audiovisual, contenido, pauta, web y datos. La capacidad de producir y distribuir a escala, sin tercerizar.</div>
+      </div>
+      <div class="card card--top">
+        <div class="num">03</div>
+        <div class="card__t">Del dato al mensaje</div>
+        <div class="rule" style="margin:6px 0;"></div>
+        <div class="card__d">Entendemos el problema financiero y reputacional, y lo volvemos un mensaje que la gente entiende y defiende.</div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div class="foot-note">Fly Growth · Currículum 2026</div>
+  <div class="page">07 / 09</div>
+</section>
+
+<!-- ============================== SLIDE 7 · CÓMO VEMOS EL DESAFÍO (RECOPE) ============================== -->
+<section class="slide slide--dark" id="s7">
+  <div class="slide__body">
+    <div class="head head--light">
+      <div class="brand brand--light"><img src="assets/logos/logo-fly.svg" alt="Fly Growth"></div>
+      <div class="meta">07 · <b>EL DESAFÍO</b></div>
+    </div>
+
+    <div class="main">
+    <div class="challenge">
+      <div>
+        <div class="kicker">Cómo vemos el desafío</div>
+        <h2 class="title t-lg" style="margin-top:18px;">El reto no es<br>financiero. Es de<br><span class="accent">percepción</span>.</h2>
+        <p class="lead" style="margin-top:18px; max-width:46ch;">El Fondo entrega uno de los rendimientos más altos del mercado, sumando el aporte patronal a la devolución anual. Con la afiliación ahora opcional, el riesgo es concreto: desafiliaciones que debilitan la masa del Fondo y la rueda de crédito que lo sostiene.</p>
+        <div class="fund">
+          <div class="fund__card">
+            <div class="fund__tag">Aporte personal</div>
+            <div class="fund__n">5%</div>
+          </div>
+          <div class="fund__card">
+            <div class="fund__tag">Aporte patronal</div>
+            <div class="fund__n">5,5%</div>
+          </div>
+          <div class="fund__card fund__card--key">
+            <div class="fund__tag">Afiliación</div>
+            <div class="fund__n">Opcional</div>
+            <div class="fund__l">Antes obligatoria</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card__slug" style="color:var(--accent); margin-bottom:16px;">Nuestro terreno</div>
+        <div class="terrain">
+          <div class="terrain__item">
+            <div class="num">→</div>
+            <div><div class="terrain__t">Comunicación</div><div class="terrain__d">Un mensaje claro y consistente, donde está la gente.</div></div>
+          </div>
+          <div class="terrain__item">
+            <div class="num">→</div>
+            <div><div class="terrain__t">Reputación</div><div class="terrain__d">Una narrativa que protege el valor del Fondo.</div></div>
+          </div>
+          <div class="terrain__item">
+            <div class="num">→</div>
+            <div><div class="terrain__t">Educación financiera</div><div class="terrain__d">Datos simples para que cada afiliado decida con criterio.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div class="foot-note">Preparado para el Fondo de Ahorro · RECOPE</div>
+  <div class="page">08 / 09</div>
+</section>
+
+<!-- ============================== SLIDE 8 · CIERRE / CONTACTO ============================== -->
+<section class="slide slide--accent" id="s8">
+  <div class="slide__body">
+    <div class="head head--light">
+      <div class="brand brand--light"><img src="assets/logos/logo-fly.svg" alt="Fly Growth"></div>
+      <div class="meta" style="color:rgba(255,255,255,.8)">TRABAJEMOS <b style="color:#fff">JUNTOS</b></div>
+    </div>
+
+    <div class="close">
+      <div class="kicker" style="color:#fff;">Trabajemos juntos</div>
+      <h2 class="title t-xl" style="margin-top:18px;">¿Listos para crecer<br>con método?</h2>
+      <p class="lead lead--lg" style="margin-top:20px; max-width:60ch;">Diseñemos juntos el sistema de comunicación, reputación y educación financiera del Fondo. Un mensaje claro, repetido y bien distribuido, sostenido en datos.</p>
+
+      <div class="contact">
+        <div><div class="contact__l">Email</div><div class="contact__v">mateo@flygrowth.co</div></div>
+        <div><div class="contact__l">Web</div><div class="contact__v">flygrowth.co</div></div>
+        <div><div class="contact__l">Instagram</div><div class="contact__v">@flygrowth.co</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot-note">Fly Growth · Currículum 2026</div>
+  <div class="page">09 / 09</div>
+</section>
+
+</body>
+</html>
